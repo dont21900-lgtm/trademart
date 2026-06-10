@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — TradeMart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="styles/design-system.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <style>
+    .page-body { padding-top: var(--header-height); }
+    .page-hero { background: var(--color-bg-soft); padding: var(--space-12) 0; text-align: center; border-bottom: 1px solid var(--color-border-light); }
+    .page-hero h1 { font-size: var(--text-4xl); margin-bottom: var(--space-4); }
+    .page-hero p { color: var(--color-text-secondary); font-size: var(--text-md); max-width: 560px; margin: 0 auto; }
+    .contact-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-12); padding: var(--space-12) 0; }
+    .contact-info-card { background: var(--gradient-hero); color: white; padding: var(--space-8); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+    .contact-info-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(255,122,0,0.2) 0%, transparent 60%); }
+    .contact-info-card .content { position: relative; z-index: 2; }
+    .contact-info-card h3 { font-size: var(--text-2xl); margin-bottom: var(--space-6); color: white; }
+    .contact-methods { display: flex; flex-direction: column; gap: var(--space-6); }
+    .contact-method { display: flex; align-items: flex-start; gap: var(--space-4); }
+    .contact-method-icon { width: 48px; height: 48px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-method h4 { font-size: var(--text-base); margin-bottom: 2px; color: white; }
+    .contact-method p { font-size: var(--text-sm); color: rgba(255,255,255,0.8); line-height: var(--leading-relaxed); }
+    .contact-form-container { background: var(--color-white); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border-light); box-shadow: var(--shadow-lg); }
+    .contact-form-container h3 { font-size: var(--text-xl); margin-bottom: var(--space-6); }
+    .office-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); margin-top: var(--space-12); }
+    .office-card { padding: var(--space-6); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); background: var(--color-bg-soft); }
+    .office-card h4 { font-size: var(--text-md); margin-bottom: var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
+    .office-card p { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+    @media (min-width: 1024px) { .contact-layout { grid-template-columns: 1fr 1.5fr; } }
+  </style>
+</head>
+<body>
+  <header class="main-header" id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a><a href="marketplace.html" class="nav-link">Marketplace</a><a href="categories.html" class="nav-link">Categories</a>
+        <div class="nav-dropdown"><a href="#" class="nav-link active" onclick="event.preventDefault()">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></a><div class="dropdown-menu"><a href="about.html" class="dropdown-item"><span class="dropdown-icon">🏢</span> About</a><a href="how-it-works.html" class="dropdown-item"><span class="dropdown-icon">⚡</span> How It Works</a><a href="blog.html" class="dropdown-item"><span class="dropdown-icon">📰</span> Blog</a><a href="membership.html" class="dropdown-item"><span class="dropdown-icon">💎</span> Membership</a><a href="faq.html" class="dropdown-item"><span class="dropdown-icon">❓</span> FAQs</a><a href="contact.html" class="dropdown-item"><span class="dropdown-icon">📞</span> Contact</a></div></div>
+      </nav>
+      <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost btn-sm hide-mobile">Log In</a><a href="auth/register-seller.html" class="btn btn-primary btn-sm">Start Selling</a><button class="mobile-toggle" id="mobile-toggle" aria-label="Menu"><span></span></button></div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Get in Touch</h1>
+        <p>Our team is here to help. Reach out to us for sales inquiries, support, or partnership opportunities.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info-card reveal">
+          <div class="content">
+            <h3>Contact Information</h3>
+            <div class="contact-methods">
+              <div class="contact-method">
+                <div class="contact-method-icon">📞</div>
+                <div><h4>Call Us</h4><p>Toll-Free: 1800-123-4567<br>Mon-Sat, 9:00 AM - 6:00 PM</p></div>
+              </div>
+              <div class="contact-method">
+                <div class="contact-method-icon">✉️</div>
+                <div><h4>Email Us</h4><p>Support: support@trademart.in<br>Sales: sales@trademart.in</p></div>
+              </div>
+              <div class="contact-method">
+                <div class="contact-method-icon">🏢</div>
+                <div><h4>Head Office</h4><p>TradeMart Towers, Sector 45<br>Gurugram, Haryana 122003<br>India</p></div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-10)">
+              <h4>Follow Us</h4>
+              <div class="flex gap-4 mt-4">
+                <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none">in</a>
+                <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none">𝕏</a>
+                <a href="#" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none">f</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-container reveal">
+          <h3>Send us a Message</h3>
+          <form onsubmit="event.preventDefault();TM.showToast('Message sent successfully! We will get back to you shortly.','success');this.reset()">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+              <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" required></div>
+            </div>
+            <div class="form-group"><label class="form-label">Work Email</label><input type="email" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">Company Name</label><input type="text" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Subject</label><select class="form-input"><option>Sales Inquiry</option><option>Technical Support</option><option>Partnership</option><option>Other</option></select></div>
+            <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" rows="5" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <div style="padding-bottom:var(--space-16)">
+        <h3 class="text-center mb-8">Our Regional Offices</h3>
+        <div class="office-grid">
+          <div class="office-card"><h4>📍 Mumbai</h4><p>Trade Centre, BKC<br>Bandra East, Mumbai<br>Maharashtra 400051</p></div>
+          <div class="office-card"><h4>📍 Ahmedabad</h4><p>Shivalik Shilp, SG Highway<br>Bodakdev, Ahmedabad<br>Gujarat 380054</p></div>
+          <div class="office-card"><h4>📍 Bengaluru</h4><p>Prestige Tech Park<br>Marathahalli, Bengaluru<br>Karnataka 560103</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a><p>India's premier B2B marketplace.</p></div>
+        <div class="footer-column"><h4>Platform</h4><nav class="footer-links"><a href="marketplace.html" class="footer-link">Marketplace</a><a href="categories.html" class="footer-link">Categories</a></nav></div>
+        <div class="footer-column"><h4>Company</h4><nav class="footer-links"><a href="about.html" class="footer-link">About</a><a href="contact.html" class="footer-link">Contact</a></nav></div>
+        <div class="footer-column"><h4>Legal</h4><nav class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></nav></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 TradeMart. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

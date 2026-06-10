@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works — TradeMart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="styles/design-system.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <style>
+    .page-body { padding-top: var(--header-height); }
+    .page-hero { background: var(--gradient-hero); padding: var(--space-16) 0; text-align: center; color: white; position: relative; overflow: hidden; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 24px 24px; }
+    .page-hero .container { position: relative; z-index: 2; }
+    .page-hero h1 { font-size: var(--text-4xl); margin-bottom: var(--space-4); }
+    .page-hero p { color: rgba(255,255,255,0.7); font-size: var(--text-lg); max-width: 600px; margin: 0 auto; }
+    
+    .role-selector { display: flex; justify-content: center; margin-top: var(--space-8); }
+    .role-toggle { display: flex; background: rgba(0,0,0,0.2); border-radius: var(--radius-full); padding: 4px; border: 1px solid rgba(255,255,255,0.1); }
+    .role-btn { padding: 10px 24px; border-radius: var(--radius-full); color: white; font-weight: var(--weight-medium); cursor: pointer; transition: all var(--transition-fast); }
+    .role-btn.active { background: var(--color-white); color: var(--color-primary); box-shadow: var(--shadow-md); }
+    
+    .steps-container { display: none; padding: var(--space-16) 0; }
+    .steps-container.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .step-row { display: grid; grid-template-columns: 1fr; gap: var(--space-8); margin-bottom: var(--space-16); align-items: center; }
+    .step-row:nth-child(even) .step-content { order: -1; }
+    .step-content { max-width: 480px; }
+    .step-num { font-size: 80px; font-weight: 900; line-height: 1; color: rgba(255,122,0,0.1); margin-bottom: -30px; position: relative; z-index: 0; }
+    .step-content h3 { font-size: var(--text-2xl); margin-bottom: var(--space-4); position: relative; z-index: 1; }
+    .step-content p { font-size: var(--text-md); color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+    .step-visual { background: var(--color-bg-soft); border-radius: var(--radius-2xl); border: 1px solid var(--color-border-light); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 64px; box-shadow: var(--shadow-xl); position: relative; overflow: hidden; }
+    .step-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0)); }
+    
+    @media (min-width: 1024px) {
+      .step-row { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+      .step-row:nth-child(even) .step-content { order: 1; }
+      .step-row:nth-child(even) .step-visual { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header" id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a><a href="marketplace.html" class="nav-link">Marketplace</a><a href="categories.html" class="nav-link">Categories</a>
+        <div class="nav-dropdown"><a href="#" class="nav-link active" onclick="event.preventDefault()">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></a><div class="dropdown-menu"><a href="about.html" class="dropdown-item"><span class="dropdown-icon">🏢</span> About</a><a href="how-it-works.html" class="dropdown-item"><span class="dropdown-icon">⚡</span> How It Works</a><a href="blog.html" class="dropdown-item"><span class="dropdown-icon">📰</span> Blog</a><a href="membership.html" class="dropdown-item"><span class="dropdown-icon">💎</span> Membership</a><a href="faq.html" class="dropdown-item"><span class="dropdown-icon">❓</span> FAQs</a><a href="contact.html" class="dropdown-item"><span class="dropdown-icon">📞</span> Contact</a></div></div>
+      </nav>
+      <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost btn-sm hide-mobile">Log In</a><a href="auth/register-seller.html" class="btn btn-primary btn-sm">Start Selling</a><button class="mobile-toggle" id="mobile-toggle" aria-label="Menu"><span></span></button></div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <section class="page-hero">
+      <div class="container">
+        <h1>How TradeMart Works</h1>
+        <p>A simple, secure, and efficient way to trade excess inventory and bulk products.</p>
+        <div class="role-selector">
+          <div class="role-toggle">
+            <div class="role-btn active" onclick="switchRole('seller', this)">For Sellers</div>
+            <div class="role-btn" onclick="switchRole('buyer', this)">For Buyers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Sellers -->
+    <div class="container steps-container active" id="steps-seller">
+      <div class="text-center mb-12"><div class="section-label">Turn Inventory into Capital</div><h2 class="section-title">Start Selling in 4 Steps</h2></div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">01</div>
+          <h3>Register & Verify</h3>
+          <p>Create your free account. We'll verify your business details (GSTIN, Company PAN) to ensure a trusted ecosystem for all participants.</p>
+        </div>
+        <div class="step-visual">📋</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">02</div>
+          <h3>List Your Inventory</h3>
+          <p>Upload details of your excess inventory, dead stock, or overproduction items. Add high-quality images, specifications, minimum order quantities (MOQ), and bulk pricing tiers.</p>
+        </div>
+        <div class="step-visual">📦</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">03</div>
+          <h3>Receive Inquiries & Negotiate</h3>
+          <p>Verified buyers will contact you directly through our secure messaging system. Negotiate terms, share quotations, and answer product queries efficiently.</p>
+        </div>
+        <div class="step-visual">💬</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">04</div>
+          <h3>Close Deals & Get Paid</h3>
+          <p>Finalize the order details. Process the transaction securely through TradeMart or use your preferred offline payment method with trusted buyers.</p>
+        </div>
+        <div class="step-visual">🤝</div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="auth/register-seller.html" class="btn btn-primary btn-xl">Create Seller Account</a>
+      </div>
+    </div>
+
+    <!-- For Buyers -->
+    <div class="container steps-container" id="steps-buyer">
+      <div class="text-center mb-12"><div class="section-label">Procure Smarter</div><h2 class="section-title">Start Buying in 4 Steps</h2></div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">01</div>
+          <h3>Search & Discover</h3>
+          <p>Browse thousands of products across multiple categories. Use our advanced filters to find exact matches based on price, location, condition, and minimum order quantity.</p>
+        </div>
+        <div class="step-visual">🔍</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">02</div>
+          <h3>Request Quotations</h3>
+          <p>Found what you need? Send a formal Request for Quotation (RFQ) directly to the manufacturer. Specify your required quantity and target price.</p>
+        </div>
+        <div class="step-visual">📄</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">03</div>
+          <h3>Compare Offers</h3>
+          <p>Receive quotations from multiple verified suppliers. Compare prices, delivery timelines, and seller ratings all in one unified dashboard.</p>
+        </div>
+        <div class="step-visual">⚖️</div>
+      </div>
+      
+      <div class="step-row reveal">
+        <div class="step-content">
+          <div class="step-num">04</div>
+          <h3>Procure Securely</h3>
+          <p>Confirm your order and coordinate delivery. Build long-term relationships with trusted manufacturers across India.</p>
+        </div>
+        <div class="step-visual">🚚</div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="marketplace.html" class="btn btn-primary btn-xl">Browse Marketplace</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a><p>India's premier B2B marketplace.</p></div>
+        <div class="footer-column"><h4>Platform</h4><nav class="footer-links"><a href="marketplace.html" class="footer-link">Marketplace</a><a href="categories.html" class="footer-link">Categories</a></nav></div>
+        <div class="footer-column"><h4>Company</h4><nav class="footer-links"><a href="about.html" class="footer-link">About</a><a href="contact.html" class="footer-link">Contact</a></nav></div>
+        <div class="footer-column"><h4>Legal</h4><nav class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></nav></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 TradeMart. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function switchRole(role, btn) {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.steps-container').forEach(c => c.classList.remove('active'));
+      document.getElementById(`steps-${role}`).classList.add('active');
+      TM.initScrollReveal(); // Re-trigger animations
+    }
+  </script>
+</body>
+</html>

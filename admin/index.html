@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — TradeMart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="../styles/design-system.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <link rel="stylesheet" href="../styles/dashboard.css">
+  <style>
+    body { background: var(--color-bg-soft); }
+    .page-body { padding-top: var(--header-height); }
+    .chart-area { position: relative; height: 240px; display: flex; align-items: flex-end; gap: 3px; padding: var(--space-6) var(--space-2) var(--space-4); }
+    .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; justify-content: flex-end; }
+    .chart-bar { width: 100%; max-width: 28px; border-radius: 4px 4px 0 0; transition: height 1s ease-out; cursor: pointer; position: relative; }
+    .chart-bar:hover { opacity: 0.8; }
+    .chart-bar-lbl { font-size: 9px; color: var(--color-text-muted); }
+    .donut-chart { width: 200px; height: 200px; border-radius: 50%; position: relative; margin: 0 auto; }
+    .donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+    .donut-center .donut-val { font-size: var(--text-xl); font-weight: var(--weight-bold); }
+    .donut-center .donut-lbl { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .donut-legend { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); }
+    .donut-legend-item { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); }
+    .donut-legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .reg-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-light); }
+    .reg-item:last-child { border-bottom: none; }
+    .reg-avatar { width: 36px; height: 36px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .reg-info { flex: 1; min-width: 0; }
+    .reg-name { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+    .reg-detail { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .reg-status { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <header class="main-header" id="main-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <button class="btn btn-icon btn-ghost" onclick="document.querySelector('.dashboard-sidebar').classList.toggle('active')" style="display:none" id="sidebar-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <a href="../index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a>
+      </div>
+      <div class="nav-actions" style="gap:var(--space-4)">
+        <span class="badge badge-danger" style="font-size:11px">Admin Panel</span>
+        <button class="btn btn-icon btn-ghost" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span style="position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--color-danger);border-radius:50%;border:2px solid white"></span></button>
+        <div style="display:flex;align-items:center;gap:var(--space-3);padding-left:var(--space-3);border-left:1px solid var(--color-border-light)">
+          <div class="avatar" style="background:var(--color-primary)">A</div>
+          <div class="hide-mobile"><div style="font-size:var(--text-sm);font-weight:600">Admin</div><div style="font-size:var(--text-xs);color:var(--color-text-muted)">Super Admin</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar" id="dashboard-sidebar">
+        <nav class="sidebar-nav">
+          <div class="sidebar-section"><div class="sidebar-section-title">Overview</div>
+            <a href="index.html" class="sidebar-link active"><span class="link-icon">📊</span> Dashboard</a>
+          </div>
+          <div class="sidebar-section"><div class="sidebar-section-title">Management</div>
+            <a href="users.html" class="sidebar-link"><span class="link-icon">👥</span> Users <span class="link-badge">28</span></a>
+            <a href="products.html" class="sidebar-link"><span class="link-icon">📦</span> Products</a>
+            <a href="categories.html" class="sidebar-link"><span class="link-icon">🏷️</span> Categories</a>
+          </div>
+          <div class="sidebar-section"><div class="sidebar-section-title">Revenue</div>
+            <a href="revenue.html" class="sidebar-link"><span class="link-icon">💰</span> Revenue</a>
+          </div>
+          <div class="sidebar-section"><div class="sidebar-section-title">System</div>
+            <a href="settings.html" class="sidebar-link"><span class="link-icon">⚙️</span> Settings</a>
+            <a href="../auth/login.html" class="sidebar-link" onclick="localStorage.clear()"><span class="link-icon">🚪</span> Logout</a>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="dashboard-main">
+        <div class="dashboard-header">
+          <div><h1 class="page-title">Admin Dashboard</h1><p class="page-subtitle">Platform overview and key metrics</p></div>
+          <div class="btn-group">
+            <button class="btn btn-outline btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export Report</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="dashboard-stats">
+          <div class="stat-widget">
+            <div class="stat-widget-icon orange">💰</div>
+            <div><div class="stat-widget-value">₹4.8 Cr</div><div class="stat-widget-label">Total Revenue</div><div class="stat-widget-trend up">+24.3%</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon blue">👥</div>
+            <div><div class="stat-widget-value">60,500</div><div class="stat-widget-label">Total Users</div><div class="stat-widget-trend up">+12.8%</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon green">📦</div>
+            <div><div class="stat-widget-value">85,000</div><div class="stat-widget-label">Active Listings</div><div class="stat-widget-trend up">+8.4%</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon purple">⚠️</div>
+            <div><div class="stat-widget-value">28</div><div class="stat-widget-label">Pending Approvals</div><div class="stat-widget-trend down">Needs attention</div></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="dashboard-charts mt-8">
+          <!-- User Growth Chart -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <div><h3 class="dash-card-title">User Growth</h3><p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px">New registrations per month</p></div>
+            </div>
+            <div class="dash-card-body">
+              <div class="chart-area" id="user-growth-chart"></div>
+              <div class="chart-legend" style="justify-content:center;gap:var(--space-6)">
+                <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--color-primary)"></div> Users</div>
+                <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--color-accent)"></div> Listings</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Distribution -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Category Distribution</h3>
+            </div>
+            <div class="dash-card-body">
+              <div class="donut-chart" id="category-donut">
+                <svg viewBox="0 0 200 200" style="transform:rotate(-90deg)">
+                  <circle cx="100" cy="100" r="80" fill="none" stroke="#E2E8F0" stroke-width="30"/>
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-val">85K</div>
+                  <div class="donut-lbl">Total Products</div>
+                </div>
+              </div>
+              <div class="donut-legend" id="category-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Registrations & Activity -->
+        <div class="dashboard-charts mt-8">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Recent Registrations</h3>
+              <a href="users.html" style="font-size:var(--text-xs);color:var(--color-accent);font-weight:600">View All →</a>
+            </div>
+            <div class="dash-card-body" id="recent-registrations"></div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3 class="dash-card-title">Platform Health</h3>
+            </div>
+            <div class="dash-card-body">
+              <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+                    <span style="font-size:var(--text-sm);font-weight:500">Server Uptime</span>
+                    <span style="font-size:var(--text-sm);font-weight:600;color:var(--color-success)">99.97%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:99.97%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+                    <span style="font-size:var(--text-sm);font-weight:500">API Response Time</span>
+                    <span style="font-size:var(--text-sm);font-weight:600;color:var(--color-success)">142ms</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+                    <span style="font-size:var(--text-sm);font-weight:500">Fraud Detection Rate</span>
+                    <span style="font-size:var(--text-sm);font-weight:600;color:var(--color-success)">98.5%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:98.5%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+                    <span style="font-size:var(--text-sm);font-weight:500">User Satisfaction</span>
+                    <span style="font-size:var(--text-sm);font-weight:600;color:var(--color-success)">96%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:96%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2)">
+                    <span style="font-size:var(--text-sm);font-weight:500">Storage Used</span>
+                    <span style="font-size:var(--text-sm);font-weight:600;color:var(--color-warning)">67%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:67%;background:linear-gradient(90deg,var(--color-warning),var(--color-accent))"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const admin = TM_DATA.adminAnalytics;
+      const months = TM_DATA.sellerAnalytics.months;
+
+      // User Growth Chart
+      const chart = document.getElementById('user-growth-chart');
+      const maxUsers = Math.max(...admin.userGrowth);
+      const maxListings = Math.max(...admin.listingGrowth);
+      chart.innerHTML = admin.userGrowth.map((val, i) => {
+        const hUsers = (val / maxUsers) * 90;
+        const hListings = (admin.listingGrowth[i] / maxListings) * 90;
+        return `
+          <div class="chart-bar-wrap">
+            <div style="display:flex;gap:2px;align-items:flex-end;height:100%;width:100%">
+              <div class="chart-bar" style="height:${hUsers}%;background:var(--color-primary);flex:1;max-width:14px"></div>
+              <div class="chart-bar" style="height:${hListings}%;background:var(--color-accent);flex:1;max-width:14px"></div>
+            </div>
+            <span class="chart-bar-lbl">${months[i]}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Category Donut (using conic-gradient)
+      const donut = document.getElementById('category-donut');
+      const colors = ['#3B82F6', '#EC4899', '#6366F1', '#14B8A6', '#EF4444', '#8B5CF6', '#F59E0B'];
+      let cumPercent = 0;
+      const segments = admin.categoryDistribution.map((c, i) => {
+        const start = cumPercent;
+        cumPercent += c.value;
+        return `${colors[i]} ${start}% ${cumPercent}%`;
+      });
+      donut.style.background = `conic-gradient(${segments.join(', ')})`;
+      donut.style.borderRadius = '50%';
+      donut.innerHTML = `<div style="position:absolute;top:15%;left:15%;width:70%;height:70%;background:var(--color-white);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="donut-val">85K</div><div class="donut-lbl">Products</div></div>`;
+
+      // Category Legend
+      const legend = document.getElementById('category-legend');
+      legend.innerHTML = admin.categoryDistribution.map((c, i) => `
+        <div class="donut-legend-item">
+          <div class="donut-legend-dot" style="background:${colors[i]}"></div>
+          <span style="flex:1">${c.name}</span>
+          <span style="font-weight:600;font-family:var(--font-mono)">${c.value}%</span>
+        </div>
+      `).join('');
+
+      // Recent Registrations
+      const regContainer = document.getElementById('recent-registrations');
+      const statusMap = { pending: 'badge-warning', approved: 'badge-success', 'under-review': 'badge-info' };
+      const typeIcons = { Manufacturer: '🏭', Buyer: '🛒' };
+      regContainer.innerHTML = admin.recentRegistrations.map(r => `
+        <div class="reg-item">
+          <div class="reg-avatar" style="background:${r.type === 'Manufacturer' ? 'rgba(255,122,0,0.1)' : 'var(--color-info-light)'}">${typeIcons[r.type]}</div>
+          <div class="reg-info">
+            <div class="reg-name">${r.name}</div>
+            <div class="reg-detail">${r.type} · ${r.location} · ${r.date}</div>
+          </div>
+          <div class="reg-status">
+            <span class="badge ${statusMap[r.status]}">${r.status.replace('-', ' ')}</span>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.innerWidth < 1024) document.getElementById('sidebar-toggle').style.display = 'flex';
+    });
+  </script>
+</body>
+</html>

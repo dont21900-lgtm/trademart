@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — TradeMart</title>
+  <meta name="description" content="Log in to your TradeMart account. Access your seller dashboard, buyer portal, or admin panel.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="../styles/design-system.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <style>
+    body { background: var(--color-bg-soft); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .auth-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      min-height: 100vh;
+    }
+    /* Left Panel — Branding */
+    .auth-branding {
+      display: none;
+      background: var(--gradient-hero);
+      padding: var(--space-12);
+      position: relative;
+      overflow: hidden;
+      color: white;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-branding::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,122,0,0.12) 0%, transparent 60%);
+    }
+    .auth-branding .brand-content { position: relative; z-index: 2; max-width: 480px; }
+    .auth-branding h2 { font-size: var(--text-3xl); margin-bottom: var(--space-5); }
+    .auth-branding p { color: rgba(255,255,255,0.6); font-size: var(--text-md); line-height: var(--leading-relaxed); margin-bottom: var(--space-10); }
+    .brand-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+    .brand-stat .stat-val { font-size: var(--text-xl); font-weight: var(--weight-bold); font-family: var(--font-mono); }
+    .brand-stat .stat-lbl { font-size: var(--text-sm); color: rgba(255,255,255,0.5); margin-top: 2px; }
+    .brand-features { margin-top: var(--space-10); display: flex; flex-direction: column; gap: var(--space-4); }
+    .brand-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.8);
+    }
+    .brand-feature-icon { font-size: 20px; }
+
+    /* Right Panel — Form */
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+    }
+    .auth-form-container {
+      width: 100%;
+      max-width: 420px;
+    }
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-extrabold);
+      color: var(--color-primary);
+      margin-bottom: var(--space-8);
+    }
+    .auth-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 900; font-size: var(--text-lg);
+    }
+    .auth-logo span { color: var(--color-accent); }
+    .auth-title {
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .auth-subtitle {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-8);
+    }
+    .auth-subtitle a { color: var(--color-accent); font-weight: var(--weight-semibold); }
+
+    /* Role Tabs */
+    .role-tabs {
+      display: flex;
+      background: var(--color-bg-muted);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+      margin-bottom: var(--space-6);
+    }
+    .role-tab {
+      flex: 1;
+      padding: var(--space-3);
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      color: var(--color-text-secondary);
+    }
+    .role-tab.active {
+      background: var(--color-white);
+      color: var(--color-accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .role-tab:hover:not(.active) { color: var(--color-text); }
+
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+    .divider-text::before, .divider-text::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+    .social-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+    .social-btn {
+      padding: var(--space-3);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      background: white;
+    }
+    .social-btn:hover { border-color: var(--color-text-muted); background: var(--color-bg-soft); }
+    .form-footer {
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: var(--space-6);
+      line-height: var(--leading-relaxed);
+    }
+    .form-footer a { color: var(--color-accent); }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-6);
+    }
+    .remember-row a {
+      font-size: var(--text-sm);
+      color: var(--color-accent);
+      font-weight: var(--weight-medium);
+    }
+
+    @media (min-width: 1024px) {
+      .auth-wrapper { grid-template-columns: 1fr 1fr; }
+      .auth-branding { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- Left Branding Panel -->
+    <div class="auth-branding">
+      <div class="brand-content">
+        <a href="../index.html" class="logo" style="color:white;margin-bottom:var(--space-10)">
+          <div class="logo-icon" style="background:rgba(255,255,255,0.15);backdrop-filter:blur(10px)">T</div>
+          <div class="logo-text">Trade<span style="color:var(--color-accent)">Mart</span></div>
+        </a>
+        <h2>Welcome Back to India's Largest B2B Marketplace</h2>
+        <p>Access your dashboard, manage products, track inquiries, and connect with business partners across India.</p>
+        <div class="brand-stats">
+          <div class="brand-stat"><div class="stat-val">12,500+</div><div class="stat-lbl">Manufacturers</div></div>
+          <div class="brand-stat"><div class="stat-val">85,000+</div><div class="stat-lbl">Products</div></div>
+          <div class="brand-stat"><div class="stat-val">₹2,400 Cr</div><div class="stat-lbl">GMV</div></div>
+        </div>
+        <div class="brand-features">
+          <div class="brand-feature"><span class="brand-feature-icon">🛡️</span> 100% Verified Business Profiles</div>
+          <div class="brand-feature"><span class="brand-feature-icon">🔒</span> Enterprise-Grade Security</div>
+          <div class="brand-feature"><span class="brand-feature-icon">📊</span> Real-Time Analytics Dashboard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container animate-fadeIn">
+        <a href="../index.html" class="auth-logo">
+          <div class="logo-icon">T</div>
+          Trade<span>Mart</span>
+        </a>
+
+        <h1 class="auth-title">Log in to your account</h1>
+        <p class="auth-subtitle">Don't have an account? <a href="register-seller.html">Create one free</a></p>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs">
+          <div class="role-tab active" onclick="selectRole(this, 'seller')">🏭 Seller</div>
+          <div class="role-tab" onclick="selectRole(this, 'buyer')">🛒 Buyer</div>
+          <div class="role-tab" onclick="selectRole(this, 'admin')">⚙️ Admin</div>
+        </div>
+
+        <!-- Social Login -->
+        <div class="social-btns">
+          <button class="social-btn" onclick="TM.showToast('Google login coming soon','info')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="TM.showToast('LinkedIn login coming soon','info')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </button>
+        </div>
+
+        <div class="divider-text">or sign in with email</div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <input type="email" class="form-input" placeholder="you@company.com" required id="login-email" value="vikram@vikramindustries.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" class="form-input" placeholder="Enter your password" required id="login-password" value="demo123">
+              <span class="input-icon-right" onclick="togglePassword()" style="cursor:pointer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="remember-row">
+            <label class="form-check">
+              <input type="checkbox" checked> Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-btn">
+            Log In
+          </button>
+        </form>
+
+        <div class="form-footer">
+          By logging in, you agree to TradeMart's <a href="../terms.html">Terms of Service</a> and <a href="../privacy.html">Privacy Policy</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    let selectedRole = 'seller';
+
+    function selectRole(el, role) {
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      selectedRole = role;
+      const email = document.getElementById('login-email');
+      if (role === 'seller') email.value = 'vikram@vikramindustries.com';
+      else if (role === 'buyer') email.value = 'anita@procuretech.in';
+      else email.value = 'admin@trademart.in';
+    }
+
+    function togglePassword() {
+      const pw = document.getElementById('login-password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = '<span class="btn-spinner"></span> Signing in...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        localStorage.setItem('tm_user_role', selectedRole);
+        localStorage.setItem('tm_logged_in', 'true');
+        TM.showToast('Login successful! Redirecting...', 'success');
+
+        setTimeout(() => {
+          if (selectedRole === 'seller') window.location.href = '../dashboard/seller/index.html';
+          else if (selectedRole === 'buyer') window.location.href = '../dashboard/buyer/index.html';
+          else window.location.href = '../admin/index.html';
+        }, 1000);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

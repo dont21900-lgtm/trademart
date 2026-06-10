@@ -1,0 +1,357 @@
+/* ============================================================
+   TradeMart — Responsive Utilities
+   Mobile-First Responsive Design System
+   ============================================================ */
+
+/* ============================================================
+   1. MOBILE FIRST BASE (< 640px)
+   ============================================================ */
+
+/* Responsive Typography */
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+.section { padding: var(--space-12) 0; }
+.section-lg { padding: var(--space-16) 0; }
+.section-title { font-size: var(--text-xl); }
+
+/* Container */
+.container { padding: 0 var(--space-4); }
+
+/* Grid responsive */
+.grid-2, .grid-3, .grid-4 {
+  grid-template-columns: 1fr;
+}
+
+/* Navigation mobile */
+.nav-menu {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-white);
+  flex-direction: column;
+  padding: var(--space-6);
+  gap: var(--space-2);
+  overflow-y: auto;
+  z-index: var(--z-fixed);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.nav-menu.active { display: flex; }
+
+.mobile-toggle { display: flex; }
+
+.nav-link {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+}
+
+/* Nav actions in mobile */
+.nav-actions .btn { display: none; }
+.nav-actions .btn.mobile-show { display: flex; }
+
+/* Footer responsive */
+.footer-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.footer-bottom {
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+/* Product card grid */
+.products-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Tables scroll */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 calc(var(--space-4) * -1);
+  padding: 0 var(--space-4);
+}
+
+/* Hero responsive */
+.hero-content { text-align: center; }
+.hero-actions { 
+  flex-direction: column;
+  align-items: center; 
+}
+.hero-actions .btn { width: 100%; }
+
+/* Modal responsive */
+.modal { width: 95%; max-height: 90vh; }
+
+/* Toast responsive */
+.toast-container {
+  left: var(--space-4);
+  right: var(--space-4);
+  top: auto;
+  bottom: var(--space-6);
+}
+.toast { min-width: auto; width: 100%; }
+
+/* Stats responsive */
+.stats-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+/* Category cards mobile */
+.category-card { aspect-ratio: 16/9; }
+
+
+/* ============================================================
+   2. SMALL TABLETS (>= 640px)
+   ============================================================ */
+@media (min-width: 640px) {
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+
+  .section-title { font-size: var(--text-2xl); }
+
+  .container { padding: 0 var(--space-6); }
+
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-actions {
+    flex-direction: row;
+  }
+  .hero-actions .btn { width: auto; }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ============================================================
+   3. TABLETS (>= 768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+
+  .section { padding: var(--space-16) 0; }
+  .section-lg { padding: var(--space-20) 0; }
+  .section-title { font-size: var(--text-2xl); }
+
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero-content { text-align: left; }
+}
+
+
+/* ============================================================
+   4. SMALL DESKTOPS (>= 1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+  h3 { font-size: var(--text-2xl); }
+
+  .section { padding: var(--space-20) 0; }
+  .section-lg { padding: var(--space-24) 0; }
+  .section-title { font-size: var(--text-3xl); }
+
+  /* Desktop navigation */
+  .nav-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    background: none;
+    border-top: none;
+    gap: var(--space-1);
+    overflow: visible;
+  }
+
+  .mobile-toggle { display: none; }
+
+  .nav-link {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .nav-actions .btn { display: inline-flex; }
+
+  /* Desktop nav dropdown */
+  .header-dark .nav-menu {
+    background: none;
+  }
+
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(3, 1fr); }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  /* Modal */
+  .modal { width: 90%; max-width: 560px; max-height: 85vh; }
+
+  /* Toast */
+  .toast-container {
+    top: var(--space-6);
+    right: var(--space-6);
+    left: auto;
+    bottom: auto;
+  }
+  .toast { min-width: 320px; width: auto; }
+}
+
+
+/* ============================================================
+   5. LARGE DESKTOPS (>= 1280px)
+   ============================================================ */
+@media (min-width: 1280px) {
+  h1 { font-size: var(--text-5xl); }
+
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .category-card { aspect-ratio: 1; }
+}
+
+
+/* ============================================================
+   6. DASHBOARD RESPONSIVE
+   ============================================================ */
+
+/* Dashboard Layout */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  padding-top: var(--header-height);
+}
+
+.dashboard-sidebar {
+  position: fixed;
+  left: 0;
+  top: var(--header-height);
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--color-white);
+  border-right: 1px solid var(--color-border-light);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform var(--transition-base);
+  z-index: var(--z-sticky);
+}
+
+.dashboard-sidebar.active {
+  transform: translateX(0);
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: var(--space-6) var(--space-4);
+  min-width: 0;
+  background: var(--color-bg-soft);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-sidebar {
+    position: sticky;
+    top: var(--header-height);
+    transform: translateX(0);
+    height: calc(100vh - var(--header-height));
+    flex-shrink: 0;
+  }
+
+  .dashboard-main {
+    padding: var(--space-8) var(--space-8);
+  }
+}
+
+/* Dashboard stats grid */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Dashboard charts grid */
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-charts {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+
+/* ============================================================
+   7. RESPONSIVE UTILITY CLASSES
+   ============================================================ */
+.hide-mobile { display: none; }
+.show-mobile { display: block; }
+
+@media (min-width: 768px) {
+  .hide-tablet { display: none; }
+  .show-tablet { display: block; }
+  .hide-mobile { display: block; }
+}
+
+@media (min-width: 1024px) {
+  .hide-desktop { display: none; }
+  .show-desktop { display: block; }
+  .show-mobile { display: none; }
+}
+
+/* Responsive text alignment */
+@media (max-width: 767px) {
+  .text-center-mobile { text-align: center; }
+}
+
+@media (min-width: 768px) {
+  .text-center-tablet { text-align: center; }
+}
+
+/* Responsive padding adjustments */
+@media (max-width: 767px) {
+  .card-body { padding: var(--space-4); }
+  .feature-card { padding: var(--space-6); }
+  .testimonial-card { padding: var(--space-6); }
+  .stat-card { padding: var(--space-4); }
+}

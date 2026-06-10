@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About TradeMart — India's Premier B2B Marketplace</title>
+  <meta name="description" content="Learn about TradeMart's mission to transform how businesses trade excess inventory. Founded in 2024, connecting 12,500+ manufacturers with 48,000+ buyers.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="styles/design-system.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <style>
+    .page-body { padding-top: var(--header-height); }
+    .page-hero { background: var(--gradient-hero); padding: var(--space-16) 0; position: relative; overflow: hidden; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 24px 24px; }
+    .page-hero .container { position: relative; z-index: 2; }
+    .page-hero h1 { color: white; font-size: var(--text-4xl); margin-bottom: var(--space-4); }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: var(--text-lg); max-width: 640px; line-height: var(--leading-relaxed); }
+    .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); margin: var(--space-12) 0; }
+    .about-stat { text-align: center; padding: var(--space-6); background: var(--color-white); border-radius: var(--radius-xl); border: 1px solid var(--color-border-light); box-shadow: var(--shadow-card); }
+    .about-stat .stat-val { font-size: var(--text-3xl); font-weight: var(--weight-extrabold); color: var(--color-accent); font-family: var(--font-mono); }
+    .about-stat .stat-lbl { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--color-border); }
+    .timeline-item { position: relative; padding-bottom: var(--space-8); }
+    .timeline-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); border: 3px solid var(--color-white); box-shadow: 0 0 0 2px var(--color-accent); }
+    .timeline-item .tl-year { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-accent); margin-bottom: var(--space-1); }
+    .timeline-item h4 { font-size: var(--text-md); margin-bottom: var(--space-2); }
+    .timeline-item p { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-6); }
+    .team-card { text-align: center; padding: var(--space-8); background: var(--color-white); border-radius: var(--radius-xl); border: 1px solid var(--color-border-light); transition: all var(--transition-base); }
+    .team-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .team-card .team-avatar { width: 80px; height: 80px; border-radius: var(--radius-full); margin: 0 auto var(--space-4); background: var(--gradient-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: var(--text-xl); font-weight: var(--weight-bold); }
+    .team-card h4 { font-size: var(--text-md); margin-bottom: 2px; }
+    .team-card .team-role { font-size: var(--text-sm); color: var(--color-accent); font-weight: var(--weight-medium); margin-bottom: var(--space-3); }
+    .team-card p { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-6); }
+    .value-card { padding: var(--space-8); border-radius: var(--radius-xl); background: var(--color-white); border: 1px solid var(--color-border-light); }
+    .value-card .value-icon { font-size: 36px; margin-bottom: var(--space-4); }
+    .value-card h4 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+    .value-card p { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); }
+    @media (min-width: 768px) { .about-stats { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="main-header" id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a>
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="marketplace.html" class="nav-link">Marketplace</a>
+        <a href="categories.html" class="nav-link">Categories</a>
+        <div class="nav-dropdown"><a href="#" class="nav-link active" onclick="event.preventDefault()">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></a><div class="dropdown-menu"><a href="about.html" class="dropdown-item"><span class="dropdown-icon">🏢</span> About</a><a href="how-it-works.html" class="dropdown-item"><span class="dropdown-icon">⚡</span> How It Works</a><a href="blog.html" class="dropdown-item"><span class="dropdown-icon">📰</span> Blog</a><a href="membership.html" class="dropdown-item"><span class="dropdown-icon">💎</span> Membership</a><a href="faq.html" class="dropdown-item"><span class="dropdown-icon">❓</span> FAQs</a><a href="contact.html" class="dropdown-item"><span class="dropdown-icon">📞</span> Contact</a></div></div>
+      </nav>
+      <div class="nav-actions">
+        <a href="auth/login.html" class="btn btn-ghost btn-sm hide-mobile">Log In</a>
+        <a href="auth/register-seller.html" class="btn btn-primary btn-sm">Start Selling</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label" style="color:var(--color-accent)">About TradeMart</div>
+        <h1>Transforming How India <span style="color:var(--color-accent)">Trades</span></h1>
+        <p>We're building India's most trusted B2B marketplace to help manufacturers unlock the hidden value in their excess inventory and dead stock.</p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="grid-2 gap-12 items-center">
+          <div class="reveal">
+            <div class="section-label">Our Mission</div>
+            <h2 class="section-title">Eliminating Inventory Waste, One Deal at a Time</h2>
+            <p class="mb-6" style="line-height:var(--leading-relaxed)">Every year, Indian manufacturers lose billions of rupees to unsold inventory, dead stock, and excess production. This inventory sits idle in warehouses, tying up working capital and accumulating storage costs.</p>
+            <p style="line-height:var(--leading-relaxed)">TradeMart was founded to solve this massive problem. We connect manufacturers with verified business buyers who need these products — at competitive bulk prices that benefit both parties.</p>
+          </div>
+          <div class="about-stats reveal">
+            <div class="about-stat"><div class="stat-val" data-count="12500" data-suffix="+">0</div><div class="stat-lbl">Manufacturers</div></div>
+            <div class="about-stat"><div class="stat-val" data-count="48000" data-suffix="+">0</div><div class="stat-lbl">Business Buyers</div></div>
+            <div class="about-stat"><div class="stat-val" data-count="85000" data-suffix="+">0</div><div class="stat-lbl">Product Listings</div></div>
+            <div class="about-stat"><div class="stat-val">₹2,400 Cr+</div><div class="stat-lbl">GMV Processed</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section-lg bg-soft">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <div class="section-label">Our Values</div>
+          <h2 class="section-title">What Drives Us</h2>
+        </div>
+        <div class="values-grid stagger-children">
+          <div class="value-card reveal"><div class="value-icon">🤝</div><h4>Trust First</h4><p>Every supplier is verified through rigorous GST and document checks. We build trust through transparency.</p></div>
+          <div class="value-card reveal"><div class="value-icon">💡</div><h4>Innovation</h4><p>We continuously improve our platform with AI-powered matching, smart analytics, and cutting-edge features.</p></div>
+          <div class="value-card reveal"><div class="value-icon">🌍</div><h4>Impact at Scale</h4><p>By reducing inventory waste, we help businesses become more sustainable and efficient.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <div class="section-label">Leadership</div>
+          <h2 class="section-title">Meet Our Team</h2>
+        </div>
+        <div class="team-grid stagger-children">
+          <div class="team-card reveal"><div class="team-avatar">RK</div><h4>Rajesh Kumar</h4><div class="team-role">CEO & Co-Founder</div><p>15+ years in B2B commerce and supply chain management</p></div>
+          <div class="team-card reveal"><div class="team-avatar">PS</div><h4>Priya Sharma</h4><div class="team-role">CTO & Co-Founder</div><p>Ex-Amazon tech lead, building scalable marketplace platforms</p></div>
+          <div class="team-card reveal"><div class="team-avatar">AM</div><h4>Arjun Mehta</h4><div class="team-role">VP of Operations</div><p>Supply chain expert with experience in manufacturing sector</p></div>
+          <div class="team-card reveal"><div class="team-avatar">NP</div><h4>Neha Patel</h4><div class="team-role">Head of Design</div><p>Creating world-class B2B experiences with a design-first approach</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section-lg bg-soft">
+      <div class="container container-sm">
+        <div class="section-header text-center reveal">
+          <div class="section-label">Our Journey</div>
+          <h2 class="section-title">Milestones</h2>
+        </div>
+        <div class="timeline reveal">
+          <div class="timeline-item"><div class="tl-year">2024 Q1</div><h4>Founded TradeMart</h4><p>Started with a vision to transform B2B trade in India. Launched MVP with 50 manufacturers.</p></div>
+          <div class="timeline-item"><div class="tl-year">2024 Q3</div><h4>1,000+ Manufacturers</h4><p>Rapid growth in Gujarat and Maharashtra. Processed ₹50 Cr in GMV.</p></div>
+          <div class="timeline-item"><div class="tl-year">2025 Q1</div><h4>Series A Funding</h4><p>Raised $12M to expand to 15 states. Launched premium seller features.</p></div>
+          <div class="timeline-item"><div class="tl-year">2025 Q4</div><h4>10,000+ Manufacturers</h4><p>Pan-India coverage with presence in 28 states. ₹1,500 Cr GMV milestone.</p></div>
+          <div class="timeline-item"><div class="tl-year">2026</div><h4>Market Leader</h4><p>12,500+ manufacturers, 48,000+ buyers, ₹2,400 Cr GMV. Preparing for B2C expansion.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-lg" style="background:var(--gradient-hero)">
+      <div class="container">
+        <div class="text-center reveal" style="max-width:600px;margin:0 auto">
+          <h2 style="color:white;margin-bottom:var(--space-4)">Join India's Fastest Growing B2B Marketplace</h2>
+          <p style="color:rgba(255,255,255,0.6);margin-bottom:var(--space-8)">Whether you're a manufacturer looking to clear inventory or a buyer seeking bulk deals, TradeMart is your platform.</p>
+          <div class="btn-group justify-center">
+            <a href="auth/register-seller.html" class="btn btn-primary btn-lg">Start Selling</a>
+            <a href="marketplace.html" class="btn btn-outline-white btn-lg">Explore Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a><p>India's premier B2B marketplace for excess inventory and bulk products.</p></div>
+        <div class="footer-column"><h4>Platform</h4><nav class="footer-links"><a href="marketplace.html" class="footer-link">Marketplace</a><a href="categories.html" class="footer-link">Categories</a><a href="membership.html" class="footer-link">Membership</a></nav></div>
+        <div class="footer-column"><h4>Company</h4><nav class="footer-links"><a href="about.html" class="footer-link">About</a><a href="contact.html" class="footer-link">Contact</a><a href="faq.html" class="footer-link">FAQs</a></nav></div>
+        <div class="footer-column"><h4>Legal</h4><nav class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></nav></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 TradeMart. All rights reserved.</p><p>Made with 🧡 in India</p></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

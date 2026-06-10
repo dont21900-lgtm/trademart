@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register as a Seller — TradeMart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF7A00'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='20' fill='white'>T</text></svg>">
+  <link rel="stylesheet" href="../styles/design-system.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <style>
+    body { background: var(--color-bg-soft); min-height: 100vh; }
+    .auth-header { padding: var(--space-4) var(--space-8); background: white; border-bottom: 1px solid var(--color-border-light); display: flex; justify-content: space-between; align-items: center; }
+    .auth-main { padding: var(--space-12) var(--space-4); display: flex; justify-content: center; }
+    .reg-container { max-width: 640px; width: 100%; background: white; border-radius: var(--radius-xl); border: 1px solid var(--color-border-light); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .reg-header { text-align: center; padding: var(--space-8) var(--space-8) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+    .reg-header h1 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
+    .reg-header p { color: var(--color-text-secondary); font-size: var(--text-sm); }
+    .step-indicator { display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-6); }
+    .step-dot { width: 32px; height: 4px; border-radius: 2px; background: var(--color-bg-soft); transition: all 0.3s; }
+    .step-dot.active { background: var(--color-accent); }
+    .step-dot.completed { background: var(--color-success); }
+    .reg-body { padding: var(--space-8); }
+    .form-step { display: none; }
+    .form-step.active { display: block; animation: fadeInRight 0.3s ease-out; }
+    @keyframes fadeInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    .reg-footer { display: flex; justify-content: space-between; padding: var(--space-4) var(--space-8); background: var(--color-bg-soft); border-top: 1px solid var(--color-border-light); }
+  </style>
+</head>
+<body>
+  <div class="auth-header">
+    <a href="../index.html" class="logo"><div class="logo-icon">T</div><div class="logo-text">Trade<span>Mart</span></div></a>
+    <div style="font-size:var(--text-sm);color:var(--color-text-muted)">Already have an account? <a href="login.html" style="color:var(--color-accent);font-weight:600">Log In</a></div>
+  </div>
+
+  <div class="auth-main">
+    <div class="reg-container">
+      <div class="reg-header">
+        <h1>Register as a Seller</h1>
+        <p>Join 12,500+ manufacturers and start liquidating your inventory today.</p>
+        <div class="step-indicator">
+          <div class="step-dot active" id="dot-1"></div>
+          <div class="step-dot" id="dot-2"></div>
+          <div class="step-dot" id="dot-3"></div>
+        </div>
+      </div>
+      
+      <div class="reg-body">
+        <form id="seller-reg-form" onsubmit="event.preventDefault()">
+          <!-- Step 1: Basic Info -->
+          <div class="form-step active" id="step-1">
+            <h3 style="margin-bottom:var(--space-6)">1. Create your account credentials</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+              <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" required></div>
+            </div>
+            <div class="form-group"><label class="form-label">Work Email Address</label><input type="email" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">Create Password</label><input type="password" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" placeholder="+91 " required></div>
+          </div>
+
+          <!-- Step 2: Company Details -->
+          <div class="form-step" id="step-2">
+            <h3 style="margin-bottom:var(--space-6)">2. Tell us about your company</h3>
+            <div class="form-group"><label class="form-label">Company Legal Name</label><input type="text" class="form-input" required></div>
+            <div class="form-group"><label class="form-label">GSTIN (Optional for initial signup)</label><input type="text" class="form-input" placeholder="e.g. 22AAAAA0000A1Z5"></div>
+            <div class="form-group"><label class="form-label">Primary Business Type</label><select class="form-input"><option>Manufacturer</option><option>Wholesaler/Distributor</option><option>Stockist</option></select></div>
+            <div class="form-group"><label class="form-label">Main Product Category</label><select class="form-input"><option>Electronics & Electrical</option><option>Apparel & Textiles</option><option>Industrial Machinery</option><option>Construction Materials</option><option>Packaging & Printing</option></select></div>
+          </div>
+
+          <!-- Step 3: Location -->
+          <div class="form-step" id="step-3">
+            <h3 style="margin-bottom:var(--space-6)">3. Where are you located?</h3>
+            <div class="form-group"><label class="form-label">Address Line 1</label><input type="text" class="form-input" required></div>
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--space-4)">
+              <div class="form-group"><label class="form-label">City</label><input type="text" class="form-input" required></div>
+              <div class="form-group"><label class="form-label">PIN Code</label><input type="text" class="form-input" required></div>
+            </div>
+            <div class="form-group"><label class="form-label">State</label><select class="form-input"><option>Maharashtra</option><option>Gujarat</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option></select></div>
+            <div class="form-check" style="margin-top:var(--space-6)">
+              <label><input type="checkbox" required> I agree to the <a href="../terms.html" style="color:var(--color-accent)">Terms of Service</a> and <a href="../privacy.html" style="color:var(--color-accent)">Privacy Policy</a>.</label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="reg-footer">
+        <button class="btn btn-outline" id="prev-btn" style="visibility:hidden" onclick="changeStep(-1)">Back</button>
+        <button class="btn btn-primary" id="next-btn" onclick="changeStep(1)">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    function changeStep(dir) {
+      if (dir === 1 && currentStep < totalSteps) {
+        // Validate current step
+        const inputs = document.getElementById(`step-${currentStep}`).querySelectorAll('input[required], select[required]');
+        let valid = true;
+        inputs.forEach(i => { if (!i.value) { valid = false; i.style.borderColor = 'red'; } else { i.style.borderColor = ''; } });
+        if (!valid) { TM.showToast('Please fill all required fields', 'error'); return; }
+      }
+
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+      document.getElementById(`dot-${currentStep}`).classList.remove('active');
+      if (dir === 1) document.getElementById(`dot-${currentStep}`).classList.add('completed');
+      else document.getElementById(`dot-${currentStep}`).classList.remove('completed');
+
+      currentStep += dir;
+      
+      if (currentStep > totalSteps) {
+        // Submit
+        const btn = document.getElementById('next-btn');
+        btn.innerHTML = '<span class="btn-spinner"></span> Creating Account...';
+        btn.disabled = true;
+        setTimeout(() => {
+          TM.showToast('Account created successfully!', 'success');
+          setTimeout(() => { window.location.href = '../dashboard/seller/index.html'; }, 1000);
+        }, 1500);
+        return;
+      }
+
+      document.getElementById(`step-${currentStep}`).classList.add('active');
+      document.getElementById(`dot-${currentStep}`).classList.add('active');
+      document.getElementById(`dot-${currentStep}`).classList.remove('completed');
+
+      document.getElementById('prev-btn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      document.getElementById('next-btn').textContent = currentStep === totalSteps ? 'Create Account' : 'Continue';
+    }
+  </script>
+</body>
+</html>
